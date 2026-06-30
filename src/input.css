@@ -1,0 +1,440 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply m-0 p-0 box-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#f8f1e8] text-[#3d281b] leading-[1.6];
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  img {
+    @apply block w-full;
+  }
+
+  .contenedor {
+    @apply w-[95%] max-w-[1600px] mx-auto;
+  }
+}
+
+@layer components {
+  .header {
+    @apply bg-[#2e160d] sticky top-0 z-[1000] py-[18px];
+  }
+
+  .nav-contenedor {
+    @apply flex justify-between items-center;
+  }
+
+  .logo {
+    @apply text-[#f2d8ab] no-underline text-[32px] font-bold;
+    font-family: Georgia, serif;
+  }
+
+  .nav {
+    @apply flex gap-[35px];
+  }
+
+  .nav a {
+    @apply text-white no-underline text-[17px] transition duration-300;
+  }
+
+  .nav a:hover {
+    @apply text-[#d4a63c];
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #f3e6d4, #fffaf5);
+    @apply pt-[12px] pb-[45px];
+  }
+
+  .hero-contenido {
+    @apply grid gap-[45px] items-start;
+    grid-template-columns: 50% 50%;
+  }
+
+  .hero-texto {
+    @apply pl-[55px] flex flex-col items-start;
+  }
+
+  .etiqueta,
+  .titulo-seccion span,
+  .nosotros-texto span {
+    @apply text-[#c1811f] font-bold uppercase tracking-[2px] text-[14px];
+  }
+
+  .hero h1 {
+    @apply text-[74px] leading-[1.05] my-[15px] text-[#3d281b];
+    font-family: Georgia, serif;
+  }
+
+  .hero p {
+    @apply max-w-[520px] text-[19px] text-[#5d4739] mb-[20px];
+  }
+
+  .hero-extra {
+    @apply my-[15px] mb-[25px];
+  }
+
+  .hero-extra img {
+    @apply w-[420px] h-[260px] object-cover rounded-[15px] shadow-[0_10px_25px_rgba(0,0,0,0.18)] transition duration-300;
+  }
+
+  .hero-extra img:hover {
+    transform: scale(1.04);
+  }
+
+  .boton {
+    @apply inline-block bg-[#4a2412] text-white no-underline px-[28px] py-[15px] rounded-[10px] font-bold transition duration-300;
+  }
+
+  .boton:hover {
+    @apply bg-[#c1811f];
+  }
+
+  .hero-imagen img {
+    @apply h-[620px] object-cover rounded-[20px] shadow-[0_18px_35px_rgba(0,0,0,0.20)];
+  }
+
+  .menu {
+    @apply bg-[#fffaf5] overflow-hidden py-[70px];
+  }
+
+  .menu + .menu {
+    @apply pt-[40px];
+  }
+
+  .menu:nth-of-type(even) {
+    background: #f8f1e8;
+  }
+
+  .titulo-seccion {
+    @apply text-center mb-[40px];
+  }
+
+  .titulo-seccion h2,
+  .nosotros-texto h2 {
+    @apply text-[42px] text-[#43281a];
+    font-family: Georgia, serif;
+  }
+
+  .carrusel {
+    @apply w-full grid gap-[15px] items-center mb-[20px];
+    grid-template-columns: 60px 1fr 60px;
+  }
+
+  .carrusel-ventana {
+    @apply w-full overflow-hidden;
+  }
+
+  .menu-lista {
+    @apply flex gap-[18px];
+    width: max-content;
+    transition: transform 0.4s ease;
+    will-change: transform;
+  }
+
+  .flecha {
+    @apply w-[50px] h-[50px] border-0 bg-[#4a2412] text-white text-[28px] cursor-pointer transition duration-300 z-[20];
+  }
+
+  .flecha:hover {
+    @apply bg-[#c1811f] scale-[1.06];
+  }
+
+  .tarjeta {
+    @apply w-[220px] min-w-[220px] min-h-[430px] bg-white border border-[#ead8c2] p-[16px] text-center shadow-[0_6px_18px_rgba(66,40,20,0.10)] flex flex-col justify-between;
+  }
+
+  .tarjeta img {
+    @apply h-[150px] object-cover mb-[15px];
+  }
+
+  .tarjeta h3 {
+    @apply text-[23px] text-[#4a2b1a] mb-[10px];
+    font-family: Georgia, serif;
+  }
+
+  .tarjeta p {
+    @apply text-[14px] text-[#6b5648] mb-[12px];
+  }
+
+  .tarjeta strong {
+    @apply text-[#c1811f] text-[24px] block mt-auto;
+  }
+
+  .nosotros {
+    @apply bg-[#f6ebdc] py-[80px];
+  }
+
+  .nosotros-grid {
+    @apply grid gap-[60px] items-center;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nosotros-imagen img {
+    @apply h-[460px] object-cover rounded-[18px] shadow-[0_15px_35px_rgba(0,0,0,0.18)];
+  }
+
+  .nosotros-texto h2 {
+    margin: 10px 0 20px;
+  }
+
+  .nosotros-texto p {
+    @apply text-[#5d4739] text-[17px] mb-[20px];
+  }
+
+  .beneficios {
+    @apply grid gap-[20px] mt-[30px];
+    grid-template-columns: repeat(3, minmax(0,1fr));
+  }
+
+  .beneficios div {
+    @apply bg-white p-[25px] rounded-[15px] text-center shadow-[0_8px_20px_rgba(0,0,0,0.08)] transition duration-300;
+  }
+
+  .beneficios div:hover {
+    transform: translateY(-6px);
+  }
+
+  .beneficios img {
+    @apply mx-auto h-[80px] w-[80px] object-cover rounded-[15px] mb-[18px];
+  }
+
+  .beneficios strong {
+    @apply text-[34px] block mb-[12px];
+  }
+
+  .contacto {
+    @apply bg-[#fffaf5] py-[80px];
+  }
+
+  .contacto-grid {
+    @apply grid gap-[50px] items-center;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contacto-info {
+    @apply flex flex-col gap-[25px];
+  }
+
+  .dato {
+    @apply bg-white p-[22px] rounded-[15px] shadow-[0_8px_20px_rgba(0,0,0,0.08)];
+  }
+
+  .dato h3 {
+    @apply text-[#4a2412] mb-[10px];
+    font-family: Georgia, serif;
+  }
+
+  .dato p {
+    @apply text-[#5d4739];
+  }
+
+  .contacto-mapa iframe {
+    @apply w-full h-[420px] border-0 rounded-[15px] shadow-[0_10px_25px_rgba(0,0,0,0.12)];
+  }
+
+  .footer {
+    @apply bg-[#2e160d] text-[#f2d8ab] text-center py-[45px];
+  }
+
+  .footer h2 {
+    @apply mb-[10px] text-[30px];
+    font-family: Georgia, serif;
+  }
+
+  .footer p {
+    @apply mb-[10px] text-[17px];
+  }
+
+  .footer small {
+    @apply text-[#d9c19b];
+  }
+}
+
+@media (max-width: 1000px) {
+  .hero-contenido,
+  .nosotros-grid,
+  .contacto-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-texto {
+    @apply pl-0 text-center;
+  }
+
+  .hero-extra {
+    @apply flex justify-center;
+  }
+
+  .hero h1 {
+    @apply text-[50px];
+  }
+
+  .hero p {
+    @apply mx-auto mb-[20px];
+  }
+
+  .hero-imagen img,
+  .nosotros-imagen img {
+    @apply h-[360px];
+  }
+
+  .beneficios {
+    grid-template-columns: 1fr;
+  }
+
+  .contacto-mapa iframe {
+    @apply h-[320px];
+  }
+}
+
+@media (max-width: 700px) {
+  .contenedor {
+    @apply w-[94%];
+  }
+
+  .header {
+    @apply py-[28px];
+  }
+
+  .nav-contenedor {
+    @apply flex-col gap-[20px];
+  }
+
+  .logo {
+    @apply text-[40px] text-center;
+  }
+
+  .nav {
+    @apply flex-wrap justify-center gap-[26px];
+  }
+
+  .nav a {
+    @apply text-[22px];
+  }
+
+  .hero {
+    @apply py-[45px] pb-[60px];
+  }
+
+  .hero h1 {
+    @apply text-[34px] leading-[1.18] my-[16px];
+  }
+
+  .hero p {
+    @apply text-[19px] leading-[1.7];
+  }
+
+  .hero-extra img {
+    @apply w-[230px] h-[145px];
+  }
+
+  .boton {
+    @apply mb-[22px] px-[28px] py-[14px] text-[18px];
+  }
+
+  .hero-imagen img {
+    @apply h-[260px] rounded-[18px];
+  }
+
+  .menu {
+    @apply py-[75px];
+  }
+
+  .menu + .menu {
+    @apply pt-[35px];
+  }
+
+  .titulo-seccion h2,
+  .nosotros-texto h2 {
+    @apply text-[36px] leading-[1.25];
+  }
+
+  .titulo-seccion span,
+  .nosotros-texto span {
+    @apply text-[15px] tracking-[4px];
+  }
+
+  .carrusel {
+    @apply grid gap-[8px];
+    grid-template-columns: 45px 1fr 45px;
+  }
+
+  .tarjeta {
+    @apply w-[260px] min-w-[260px] min-h-[520px] p-[18px];
+  }
+
+  .tarjeta img {
+    @apply h-[180px];
+  }
+
+  .tarjeta h3 {
+    @apply text-[30px] leading-[1.25];
+  }
+
+  .tarjeta p {
+    @apply text-[18px] leading-[1.6];
+  }
+
+  .tarjeta strong {
+    @apply text-[30px];
+  }
+
+  .flecha {
+    @apply w-[42px] h-[42px] text-[24px];
+  }
+
+  .nosotros {
+    @apply py-[70px];
+  }
+
+  .nosotros-imagen img {
+    @apply h-[300px];
+  }
+
+  .nosotros-texto p {
+    @apply text-[20px] leading-[1.7];
+  }
+
+  .beneficios div {
+    @apply p-[28px];
+  }
+
+  .contacto {
+    @apply py-[75px];
+  }
+
+  .dato {
+    @apply p-[28px];
+  }
+
+  .dato h3 {
+    @apply text-[27px];
+  }
+
+  .dato p {
+    @apply text-[20px] leading-[1.6];
+  }
+
+  .contacto-mapa iframe {
+    @apply h-[330px];
+  }
+
+  .footer h2 {
+    @apply text-[36px];
+  }
+
+  .footer p {
+    @apply text-[18px];
+  }
+}
